@@ -16,9 +16,19 @@ public class AlbumExtendedDTOMapper extends AlbumDTOMapper {
         this.stockDTOMapper = stockDTOMapper;
     }
 
+//    @Override
+//    public AlbumExtendedResponseDTO mapToDto(AlbumEntity model) {
+//        AlbumExtendedResponseDTO result = (AlbumExtendedResponseDTO) super.mapToDto(model);
+//        result.setStock(stockDTOMapper.mapToDto(model.getStockItems()));
+//        return result;
+//    }
+
+    //changed above code as i received a ClassCastException: AlbumResponseDTO cannot be cast to AlbumExtendedResponseDTO
+    //error when running test #2
+    //super.mapToDto(model) returns an AlbumResponseDTO, not an AlbumExtendedResponseDTO, so the cast collides
     @Override
     public AlbumExtendedResponseDTO mapToDto(AlbumEntity model) {
-        AlbumExtendedResponseDTO result = (AlbumExtendedResponseDTO) super.mapToDto(model);
+        AlbumExtendedResponseDTO result = super.mapToDto(model, new AlbumExtendedResponseDTO());
         result.setStock(stockDTOMapper.mapToDto(model.getStockItems()));
         return result;
     }
